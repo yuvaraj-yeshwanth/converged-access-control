@@ -1,0 +1,30 @@
+title: VPN/IdP Brute Force or Password Spray
+id: a1f4c2e0-1b2c-4d5e-8f90-111111111111
+status: experimental
+description: >
+  Detects a high number of failed authentication attempts against the VPN gateway or
+  identity provider from a single source in a short window, indicating a brute-force or
+  password-spray attempt.
+references:
+  - Risk register R-06
+author: Yuvaraj M
+date: 2025/01/01
+logsource:
+  product: vpn
+  service: authentication
+detection:
+  selection:
+    event_action: 'authentication_failed'
+  timeframe: 5m
+  condition: selection | count() by src_ip > 15
+fields:
+  - src_ip
+  - user
+  - event_action
+falsepositives:
+  - Misconfigured client repeatedly retrying with a stale password
+  - Shared NAT/proxy IP aggregating many legitimate users
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110

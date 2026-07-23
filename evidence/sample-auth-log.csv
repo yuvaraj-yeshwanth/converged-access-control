@@ -1,0 +1,6 @@
+timestamp,user,event_action,src_ip,src_zone,app,user_group
+2025-01-14T03:12:04,j.abara,authentication_success,10.20.5.44,internal,vpn,standard
+2025-01-14T02:31:59,j.abara,authentication_failed,203.0.113.88,external,vpn,standard
+2025-01-14T09:02:11,r.okafor,authentication_success,10.20.5.10,internal,idp,standard
+2025-01-14T23:47:22,admin.svc,authentication_success,10.20.5.2,internal,idp,privileged
+2025-01-14T08:59:03,p.sharma,authentication_success,10.20.5.31,internal,idp,standard

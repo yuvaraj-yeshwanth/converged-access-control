@@ -1,0 +1,39 @@
+title: Off-Hours Privileged Account Activity
+id: a1f4c2e0-1b2c-4d5e-8f90-333333333333
+status: experimental
+description: >
+  Detects authentication or administrative activity by a privileged account outside of
+  defined business hours (weeknights and weekends), which may indicate credential misuse.
+references:
+  - Risk register R-09
+author: Yuvaraj M
+date: 2025/01/01
+logsource:
+  product: idp
+  service: authentication
+detection:
+  selection_privileged:
+    user_group: 'privileged'
+    event_action: 'authentication_success'
+  selection_offhours:
+    hour_of_day:
+      - '00'
+      - '01'
+      - '02'
+      - '03'
+      - '04'
+      - '05'
+      - '22'
+      - '23'
+  condition: selection_privileged and selection_offhours
+fields:
+  - user
+  - src_ip
+  - hour_of_day
+falsepositives:
+  - Approved maintenance windows
+  - On-call administrators responding to incidents
+level: medium
+tags:
+  - attack.privilege_escalation
+  - attack.t1078.003

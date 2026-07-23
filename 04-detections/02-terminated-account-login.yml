@@ -1,0 +1,29 @@
+title: Successful Login by Terminated Account
+id: a1f4c2e0-1b2c-4d5e-8f90-222222222222
+status: experimental
+description: >
+  Detects a successful authentication by an account that appears on the terminated /
+  leaver watchlist. Any such login indicates an offboarding failure or account misuse.
+references:
+  - Risk register R-01
+author: Yuvaraj M
+date: 2025/01/01
+logsource:
+  product: idp
+  service: authentication
+detection:
+  selection:
+    event_action: 'authentication_success'
+    user|expand: '%terminated_users%'
+  condition: selection
+fields:
+  - user
+  - src_ip
+  - app
+falsepositives:
+  - Watchlist not updated after a rehire
+  - Account name reused for a different person
+level: high
+tags:
+  - attack.persistence
+  - attack.t1078

@@ -1,0 +1,41 @@
+title: On-Premises Login Without Corresponding Badge Entry (Converged)
+id: a1f4c2e0-1b2c-4d5e-8f90-444444444444
+status: experimental
+description: >
+  Correlates logical authentication events against physical badge-entry events. Flags a
+  successful login from an on-premises (internal) source when the same user has NOT badged
+  into the building that day. Indicates possible stolen credentials used remotely-through-VPN
+  spoofing as internal, tailgating, or a shared workstation used under another identity.
+  This is the converged detection: it requires both auth logs and badge logs.
+references:
+  - Risk register R-05
+  - Risk register R-10
+author: Yuvaraj M
+date: 2025/01/01
+logsource:
+  product: correlation
+  service: access
+detection:
+  login_internal:
+    event_type: 'logical_login'
+    event_action: 'authentication_success'
+    src_zone: 'internal'
+  badge_entry:
+    event_type: 'badge_entry'
+    direction: 'in'
+  # Fire when an internal login exists for a user/day but no badge_entry exists for that same user/day
+  condition: login_internal and not badge_entry | by user, day
+fields:
+  - user
+  - src_ip
+  - src_zone
+  - day
+falsepositives:
+  - User entered on a colleague's badge (tailgating) but is otherwise legitimate
+  - Badge reader outage causing missing entry events
+  - Service or automation account with no physical presence expected (should be excluded)
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1078
+  - attack.lateral_movement
